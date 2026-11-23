@@ -63,17 +63,17 @@ A reproducible product-level profitability review of TastyBites order data, with
 Run in PowerShell 7 or Windows PowerShell:
 
 ```powershell
-./analysis/analyze.ps1
+./analyze.ps1
 ```
 
-The script writes `product_summary.csv`, `monthly_summary.csv`, and `quality_checks.json` into `analysis/output/`.
+The script reads the repository-root `orders.csv` and writes `product_summary.csv`, `monthly_summary.csv`, and `quality_checks.json` into `analysis/output/`.
 
 ## Repository contents
 
-- `data/tastybites_orders.csv` — supplied order-level source data
-- `reports/pricing-strategy-report.pdf` — supplied 13-page presentation/report
-- `reports/tastybites-dashboard.pbix` — supplied Power BI report
-- `analysis/analyze.ps1` — reproducible calculations, normalization, and data quality checks
+- `orders.csv` — supplied order-level source data
+- `pricing-strategy-report.pdf` — supplied strategy presentation/report
+- `tastybites-dashboard.pbix` — supplied Power BI report
+- `analyze.ps1` — reproducible calculations, normalization, and data quality checks
 - `analysis/output/` — generated product/month summaries and quality profile
 
 ## Data limitations

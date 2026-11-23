@@ -1,6 +1,6 @@
 ﻿param(
-    [string]$InputPath = (Join-Path $PSScriptRoot '..\data\tastybites_orders.csv'),
-    [string]$OutputDirectory = (Join-Path $PSScriptRoot 'output')
+    [string]$InputPath = (Join-Path $PSScriptRoot 'orders.csv'),
+    [string]$OutputDirectory = (Join-Path $PSScriptRoot 'analysis\output')
 )
 $ErrorActionPreference = 'Stop'
 $culture = [Globalization.CultureInfo]::InvariantCulture
