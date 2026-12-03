@@ -1,85 +1,126 @@
-﻿# TastyBites | Product Profitability & Pricing Analysis
+# TastyBites | Product Profitability & Pricing Strategy
 
-![Analysis period](https://img.shields.io/badge/period-Jan%202024%E2%80%93Dec%202025-orange) ![Orders](https://img.shields.io/badge/orders-1%2C000-blue) ![Units](https://img.shields.io/badge/units-2%2C979-green) ![Power%20BI](https://img.shields.io/badge/Power%20BI-dashboard-yellow)
+**Power BI portfolio case study by Aditya Anand** · January 2024–December 2025 · 1,000 order records · 8 products
 
-A reproducible product-level profitability review of TastyBites order data, with practical pricing and promotion recommendations. The repository includes the supplied Power BI report and strategy deck alongside a transparent CSV-based recalculation.
+An analysis of how product mix, unit costs, and discounts shape food-service profitability. The project combines a Power BI report, an order-level dataset, and a business presentation to identify products worth protecting, promotions worth reviewing, and pricing hypotheses worth testing.
 
-> **Data reconciliation note:** The supplied PDF dashboard reports ₹482.31K revenue, ₹212.23K profit, and ₹48.42K discounts. Applying the documented formulas to the supplied CSV yields ₹521.61K revenue, ₹251.52K profit, and ₹9.13K discount amount. These figures do not reconcile. This README and the generated tables use the CSV calculation; the PDF and PBIX are retained as source deliverables and are not represented as validated against this recalculation.
+**[Read the case study](pricing-strategy-report.pdf)** · **[Download the Power BI report](tastybites-dashboard.pbix)** · **[Explore the data](orders.csv)** · **[Data dictionary](data-dictionary.md)**
 
-## Executive summary
+![Product revenue and profit comparison from the supplied case study](product-profitability-preview.png)
 
-| Metric | CSV recalculation |
+## Business questions
+
+- Which products contribute the most revenue and gross profit?
+- How do product margins differ from sales volume?
+- How do observed margins and order quantities vary across discount levels?
+- What is the estimated upside of a discount cap or a selective price increase?
+
+## Performance at a glance
+
+These figures are recalculated from the included CSV using the percentage-discount convention below and reconcile with the rounded figures in the supplied PDF.
+
+| Metric | Result |
 |---|---:|
-| Order rows | 1,000 |
+| Order records / unique order IDs | 1,000 / 1,000 |
 | Units sold | 2,979 |
-| Gross sales before discounts | ₹530,730 |
-| Net revenue | ₹521,605 |
-| Gross profit | ₹251,520 |
-| Gross margin | 48.2% |
-| Recorded order discounts | ₹9,125 (1.7% of gross sales) |
-| Date range | Jan 2024–Dec 2025 |
+| Gross sales before discounts | ₹530,730.00 |
+| Discounts | ₹48,419.50 |
+| Net revenue | ₹482,310.50 |
+| Product costs | ₹270,085.00 |
+| Gross profit | ₹212,225.50 |
+| Gross profit margin | 44.00% |
+| Average order value | ₹482.31 |
 
-### What the data says
+“Gross profit” here means net revenue less the supplied product costs. It excludes overhead, tax, delivery charges, and other operating expenses absent from the dataset; it is not net business profit. Currency follows the PDF, which presents amounts in Indian rupees.
 
-- **Combo Meal is the largest contributor by scale:** ₹125,550 revenue and ₹54,270 gross profit, the highest among the eight products. Its 43.2% margin is below the portfolio average.
-- **Beverages earn the strongest margin:** Cold Coffee (57.2%) and Lemonade (61.0%) lead product margin. Test modest pricing or targeted bundles while watching conversion and repeat purchase.
-- **Combo Meal, Pizza, and Pasta concentration matters:** together they contribute ₹134,345 (53.4%) of calculated gross profit. Protect availability and monitor costs on these high-impact products.
-- **The source category labels need cleanup:** `Meal`/`Meals` and `Snack`/`Snacks` are inconsistent, and `Combo Meal` is assigned to `Combos` in the PDF but has no category mapping in the CSV. Product-level summaries are therefore more dependable than source category rollups.
-- **Do not claim causal discount lift from this file:** the CSV has order discount amounts but no counterfactual or experiment design. Discount and price tests should be evaluated with a controlled pilot.
+## Main findings
 
-## Product performance
+1. **Combo Meal leads on scale:** ₹115,040 net revenue and ₹43,760 gross profit, with a 38.04% margin.
+2. **Profit is concentrated:** Combo Meal, Pizza, and Pasta account for approximately 52.69% of gross profit.
+3. **Beverages earn higher margins:** Lemonade earns approximately 58.44%, followed by Cold Coffee at 53.96%. French Fries earns 50.97%.
+4. **Deeper discounts coincide with lower margins:** the aggregate margin falls from 49.13% at no discount to 32.46% at a 25% discount. Average quantities remain roughly three units per order. These are descriptive comparisons, not proof of a causal discount effect.
 
-| Product | Orders | Units | Net revenue | Gross profit | Margin |
-|---|---:|---:|---:|---:|---:|
-| Combo Meal | 128 | 396 | ₹125,550 | ₹54,270 | 43.2% |
-| Pizza | 123 | 367 | ₹90,790 | ₹43,080 | 47.5% |
-| Pasta | 130 | 382 | ₹82,835 | ₹36,995 | 44.7% |
-| Burger | 122 | 360 | ₹63,445 | ₹31,045 | 48.9% |
-| Sandwich | 130 | 388 | ₹53,100 | ₹25,940 | 48.9% |
-| Cold Coffee | 126 | 355 | ₹41,455 | ₹23,705 | 57.2% |
-| French Fries | 132 | 401 | ₹39,045 | ₹21,000 | 53.8% |
-| Lemonade | 109 | 330 | ₹25,385 | ₹15,485 | 61.0% |
+## Pricing and promotion scenarios
 
-## Recommendations
+| Scenario | Estimated additional gross profit |
+|---|---:|
+| Cap discounts above 10% at 10% | ₹19,214.00 |
+| Raise prices by 5% on Cold Coffee, French Fries, and Lemonade | ₹4,958.75 |
 
-1. **Pilot a discount guardrail.** Start with a 10% cap for discretionary discounts, with documented exceptions. Compare contribution profit and order volume against a holdout group before scaling.
-2. **Test selective price increases.** Trial a small increase on Cold Coffee, Lemonade, and French Fries in a limited market or period. Track units, net revenue, gross profit, and repeat rate; do not assume demand remains constant.
-3. **Protect the high-contribution core.** Monitor ingredient cost and availability for Combo Meal, Pizza, and Pasta. A small margin improvement on these large contributors may matter more than a large percentage gain on a low-volume item.
-4. **Repair category governance.** Standardize category values and assign every product, especially Combo Meal, to a single documented category before publishing category-level conclusions.
-5. **Improve measurement.** Add promotion ID, discount rate, channel, store, and experiment/eligibility fields. Current data supports descriptive analysis, not causal claims about discount effectiveness or customer retention.
+These are static scenarios, not forecasts or demonstrated commercial results. They assume unchanged quantities, product mix, unit costs, and customer behaviour. The standalone estimates total about ₹24K, but a simultaneous policy should be recalculated because price and discount changes can interact. Validate any change through a controlled pilot and monitor volume, conversion, repeat purchase, and gross profit.
+
+## Explore the report
+
+The Power BI file contains four named analytical pages:
+
+- **Executive overview:** revenue, profit, AOV, margin, discounts, and time trends.
+- **Product profitability:** product contribution, margins, and volume comparisons.
+- **Discount impact:** discount bands, product margins, and discount allocation.
+- **Recommendations:** discount-cap and selective-price scenarios.
+
+The supplied file also contains an auxiliary tab named `Page 1` with a units-sold card. The preview above is exported from the PDF case study rather than a new capture of the live Power BI report.
+
+### Open locally
+
+1. Download this repository as a ZIP or clone it, then extract it to a local folder.
+2. Read `pricing-strategy-report.pdf` for the business narrative; no Power BI installation is needed.
+3. Open `tastybites-dashboard.pbix` in Microsoft Power BI Desktop to inspect the report.
+4. If refreshing prompts for a missing local CSV, point its source to the included `orders.csv`. The CSV has been renamed from the original `tastybites_orders.csv`; the report may retain the original local source path or table name.
+5. Check that the complete dataset returns ₹482,310.50 net revenue, ₹212,225.50 gross profit, and 2,979 units. Filters will change report totals.
+
+The CSV totals were independently checked. A live Power BI Desktop refresh has not been performed as part of this repository preparation.
 
 ## Methodology
 
-- **Gross sales:** `Quantity × UnitPrice`
-- **Net revenue:** `Gross sales − Discount`
-- **Gross profit:** `Quantity × (UnitPrice − CostPerUnit) − Discount`
-- **Gross margin:** `Gross profit ÷ Net revenue`
-- **Discount amount:** sum of the CSV `Discount` field. The CSV does not define whether this is a currency amount or a percentage; this analysis treats it as a per-order currency amount, consistent with the column’s numeric values. Confirm the business definition before external reporting.
-- Currency is shown as Indian rupees (₹), following the supplied strategy report. The CSV itself has no currency field.
-- Category normalization maps Meal → Meals, Snack → Snacks, and Drinks → Beverages for analytical consistency; Combo Meal remains unmapped because its CSV category is blank/other.
+At each row, use:
 
-## Reproduce
+```text
+DiscountRate   = COALESCE(Discount, 0) / 100
+GrossSales     = Quantity × UnitPrice
+DiscountAmount = GrossSales × DiscountRate
+NetRevenue     = GrossSales − DiscountAmount
+ProductCost    = Quantity × CostPerUnit
+GrossProfit    = NetRevenue − ProductCost
+```
 
-Run in PowerShell 7 or Windows PowerShell:
+Aggregate margin is `SUM(GrossProfit) / SUM(NetRevenue)`, rather than an unweighted average of row margins. AOV is total net revenue divided by distinct order IDs. In this dataset every order ID occurs once.
+
+**Discount interpretation matters:** values such as `10` and `25` represent 10% and 25% for this analysis. Treating them as currency amounts produces different totals and does not reconcile with the supplied PDF. Blank discounts are treated as zero; this is an explicit analytical assumption.
+
+### Data preparation and checks
+
+- Preserve the supplied CSV without rewriting its values.
+- Parse `OrderDate` as a date and quantity, prices, costs, and discount as numeric fields.
+- Map `Meal → Meals`, `Snack → Snacks`, and `Drinks → Beverages` for consistent category analysis. Retain `Combos` as its own category.
+- The supplied dataset has 259 blank discounts, no missing values in the other ten fields, no duplicate rows, and 1,000 unique order IDs.
+- Coverage is 1 January 2024 through 31 December 2025.
+
+See [analysis notes](analysis-notes.md) for reconciliation controls and scenario definitions.
+
+### Reproduce the CSV calculations
+
+Run the included script in PowerShell from the repository folder:
 
 ```powershell
 ./analyze.ps1
 ```
 
-The script reads the repository-root `orders.csv` and writes `product_summary.csv`, `monthly_summary.csv`, and `quality_checks.json` into `analysis/output/`.
+It reads `orders.csv` and writes `product_summary.csv`, `monthly_summary.csv`, and `quality_checks.json` under `analysis/output/`. No additional packages are required. Use `-InputPath` or `-OutputDirectory` to override the defaults. The script applies percentage discounts, explicitly handles blank discounts, normalizes category labels, and checks product and monthly revenue against the total.
 
 ## Repository contents
 
-- `orders.csv` — supplied order-level source data
-- `pricing-strategy-report.pdf` — supplied strategy presentation/report
-- `tastybites-dashboard.pbix` — supplied Power BI report
-- `analyze.ps1` — reproducible calculations, normalization, and data quality checks
-- `analysis/output/` — generated product/month summaries and quality profile
+| File | Purpose |
+|---|---|
+| `tastybites-dashboard.pbix` | Supplied Power BI report |
+| `orders.csv` | Original order data, renamed for a concise repository path |
+| `pricing-strategy-report.pdf` | Supplied 13-page business case study |
+| `product-profitability-preview.png` | Product comparison preview from PDF page 7 |
+| `data-dictionary.md` | Fields, units, and interpretation notes |
+| `analysis-notes.md` | Calculation definitions, checks, and limitations |
+| `analyze.ps1` | Reproducible CSV calculations and reconciliation controls |
 
-## Data limitations
+## Scope and provenance
 
-The CSV does not define currency, discount semantics, tax/refund treatment, or whether rows are transactions vs. consolidated order lines. `OrderID` is unique in the supplied file, but the unit count is greater than the row count. No customer identifier, store/channel, or experimental treatment field is present. Treat recommendations as test hypotheses, not guaranteed profit forecasts.
+This repository presents the files supplied for the TastyBites portfolio project. The original data-generation method, external source, and redistribution licence were not provided. Do not infer that these are audited business results or a validated sample of real customer behaviour. No new licence is asserted for the supplied assets.
 
-## Source files
-
-Prepared from the TastyBites CSV, PDF, and PBIX supplied in the project folder. The PDF is dated 20 October 2026. Calculated figures in this repository are independently recomputed from the CSV using the formulas above.
+**Skills demonstrated:** Power BI reporting, product profitability analysis, KPI definition, data reconciliation, discount analysis, scenario analysis, and business communication.

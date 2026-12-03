@@ -1,4 +1,26 @@
-﻿.DS_Store
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local Power BI state and recovery files
+.pbi/
+*.pbix.autosave
+*.pbix.lock
+*.tmp
+~$*
+
+# OS and editor files
+.DS_Store
 Thumbs.db
 Desktop.ini
-analysis/output/*.tmp
+.vscode/
+.idea/
+
+# Generated local analysis outputs
+analysis/output/
+product_summary.csv
+monthly_summary.csv
+quality_checks.json
